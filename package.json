@@ -1,0 +1,12 @@
+{
+  "name": "padron-sin-duplicados",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/match.test.js",
+    "score": "node cli.js score"
+  }
+}

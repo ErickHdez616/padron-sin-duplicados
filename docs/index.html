@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Revisa posibles duplicados de un directorio ficticio. Compara registros, conserva cada fuente y comprueba tus decisiones antes de preparar una migración.">
+  <title>Revisión de contactos</title>
+  <link rel="stylesheet" href="review.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wide flex">
+    <a class="brand" href="#revision"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="3" width="19" height="20" rx="5"/><rect x="11" y="10" width="19" height="19" rx="5"/></g></svg>Padrón sin duplicados</a>
+    <nav aria-label="Secciones"><a href="#revision">Revisión</a><a href="#resultados">Resultados</a></nav>
+  </div>
+</header>
+<main class="wide">
+  <p id="load">Leyendo ejemplos locales…</p>
+  <noscript>Activa JavaScript para probar la revisión.</noscript>
+  <div id="app" hidden>
+    <div class="flex intro">
+      <div>
+        <p class="cap">Migración de contactos &nbsp; / &nbsp; Datos ficticios</p>
+        <h1 id="title">¿Son la misma persona?</h1>
+      </div>
+      <label>Conjunto de prueba<select id="set"><option value="sample">Inicial · 44 registros</option><option value="independent">Independiente · 53 registros</option></select></label>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="review">
+      <div class="desk">
+        <section class="panel menu">
+          <div class="flex"><h2>Pares</h2><small id="n"></small></div>
+          <label>Mostrar<select id="filter"><option value="all">Todos</option><option value="left">Sin revisar</option><option value="strong">Más señales</option><option value="review">Pocos datos</option><option value="hold">Con alertas</option><option value="done">Ya revisados</option></select></label>
+          <div id="pairs" role="group" aria-label="Pares de registros"></div>
+        </section>
+        <section class="panel compare">
+          <div class="flex"><h2>Comparar registros</h2><span id="tag"></span></div>
+          <div id="details"></div>
+          <div id="action">
+            <div id="signals"></div>
+            <div class="buttons">
+              <button type="button" class="primary" id="same">Misma persona</button>
+              <button type="button" id="different">Personas distintas</button>
+              <button type="button" id="reset">Dejar pendiente</button>
+            </div>
+            <button id="show" class="plain" type="button" aria-expanded="false" aria-controls="answer">Ver solución del ejercicio</button>
+            <p id="answer" hidden></p>
+          </div>
+          <p id="status" role="status"></p>
+        </section>
+      </div>
+      <div class="links flex">
+        <p id="history"></p>
+        <div class="buttons">
+          <button type="button" id="undo">Deshacer último cambio</button>
+          <button type="button" id="export">Descargar revisión</button>
+        </div>
+      </div>
+      <div class="notes" id="groups"></div>
+      <section class="panel tip" id="exercise">
+        <h2>Dos casos que conviene probar</h2>
+        <p>En un grupo de tres hace falta aprobar los tres pares. Hay otro ejemplo donde incluso los datos que coinciden al normalizar pertenecen a personas distintas.</p>
+        <div class="buttons"><button id="groupDemo" type="button">Probar con tres registros</button><button id="ambiguous" type="button">Ver coincidencia total</button></div>
+      </section>
+    </div>
+    <div id="results" hidden>
+      <div class="panel score">
+        <h2>¿Cuántos duplicados llegarían a revisión?</h2>
+        <p id="summary"></p>
+        <div id="resultsTable"></div>
+        <p id="lost"></p>
+        <p>La precisión divide los aciertos entre los pares propuestos. La cobertura los divide entre todos los pares que pertenecen a la misma persona en la clave de prueba.</p>
+      </div>
+      <div class="duo">
+        <section class="panel priority">
+          <p class="cap">Lote independiente</p><h2>Si solo hay tiempo para 12 pares</h2>
+          <div id="bars"></div>
+          <p>La IA recibió señales de coincidencia sin nombres, teléfonos, correos ni permisos. Una regla sencilla igualó su resultado en el lote de 53 contactos. Solo comparten nueve de sus primeras doce sugerencias.</p>
+        </section>
+        <section class="panel">
+          <p class="cap">Prueba de volumen</p><h2>Cuando dos números se parecen</h2>
+          <p>Creé 3,000 contactos de práctica con identificadores numéricos en los nombres. El primer criterio confundió diferencias de dígitos con faltas de ortografía y produjo 36,792 falsos positivos.</p>
+          <p>Al exigir que los códigos coincidan para aplicar similitud, quedaron los 600 pares correctos en ese conjunto artificial. Los dos lotes pequeños muestran errores más difíciles.</p>
+          <p><a href="https://github.com/ErickHdez616/padron-sin-duplicados">Reproducir los ensayos ↗</a></p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="wide flex"><p>Ejercicio local. Conserva las fuentes y sus permisos por separado. Al recargar se pierde la sesión.</p><a href="https://github.com/ErickHdez616/padron-sin-duplicados">Código y pruebas ↗</a></footer>
+</body>
+</html>
