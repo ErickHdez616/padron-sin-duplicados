@@ -15,8 +15,8 @@ const names={strong:'Más señales',review:'Pocos datos',hold:'Con alertas'}
 const actions={same:'Misma persona',different:'Personas distintas',reset:'Pendiente'}
 const sources={shop:'Tienda',form:'Formulario',event:'Evento'}
 const signals={name:'nombre normalizado',similar:'escritura parecida',mail:'correo',phone:'teléfono',zone:'zona'}
-const warnings={names:'nombres distintos',missing:'falta un nombre',generic:'buzón genérico',
- shared:'canal compartido',format:'formato sin reconocer',permission:'permisos distintos',
+const warnings={names:'nombres distintos',missing:'falta un nombre',generic:'alias de buzón genérico',
+ shared:'canal reutilizado en el lote',format:'formato sin reconocer',permission:'permisos distintos',
  mails:'correos distintos',phones:'teléfonos distintos',zones:'zonas distintas'}
 const answer={yes:'Sí',no:'No',unknown:'Sin dato'}
 const pretty=key=>key.split('|').join(' · ')

@@ -40,10 +40,19 @@ De los 42 pares del segundo lote, pedí a un modelo una selección para revisió
 
 - Por orden de identificador aparecieron 8 pares correctos entre los primeros 12.
 - Al poner primero los que tienen más señales, luego los de pocos datos y después las alertas, aparecieron 9.
-- Una regla de puntos encontró 12. Sumo 4 por nombre igual o 2 por parecido, 3 por teléfono, 3 por correo coincidente sin señal de buzón compartido y 1 por zona. Desempato por identificador.
+- La regla de puntos encontró 12. Sumo 4 por nombre igual o 2 por parecido, 3 por teléfono igual, 3 por correo igual sin **alias de buzón genérico** y 1 por zona igual. Desempato por identificador.
 - La selección de IA obtuvo 12. Nueve también estaban en la selección por puntos.
 
-En este lote usaría la regla de puntos. Se puede explicar y repetir a costo local. La prioridad solo determina qué mirar primero. Seguiría midiendo errores sobre los pares al final de la lista y una muestra de los que nunca llegaron.
+### ¿Qué pasa si varias personas usan el mismo correo?
+
+Separé dos señales que cumplen funciones distintas.
+
+- **Alias de buzón genérico.** En el ejercicio guardado, `sharedBox` indica que algún registro del par tiene un alias de la lista del comparador, como `ventas` o `soporte`, o empieza por `oficina@`. Esta última variante es exclusiva del ejercicio de prioridad. Basta con leer el alias. La alerta `generic` del comparador exige que el correo coincida y usa su lista original.
+- **Reutilización observada.** El comparador marca `shared` si ambos registros comparten un correo o teléfono asociado en el lote a dos o más nombres normalizados distintos y no vacíos, o a más de tres registros. Incluso dos filas con el mismo nombre pueden recibir la alerta por una tercera fila. Una alerta solo pide revisión.
+
+Probé qué cambiaba al quitar también los tres puntos por correo reutilizado. El cálculo mira el correo por separado porque un teléfono también puede activar `shared`. Cinco pares perdieron el bono. En los primeros doce salió T01 y entró T37. Los dos criterios acertaron 12 de 12 en este lote, pero la coincidencia con la selección de IA bajó de nueve a ocho. Esta variante usa información adicional del lote. La salida de IA se conservó tal cual.
+
+**El orden de revisión importa incluso con doce aciertos.** En cada lista por puntos hubo diez pares con alertas. En nueve, los permisos de contacto diferían entre fuentes. Mantendría la revisión de esos permisos por separado y comprobaría una muestra del final de la cola y de los pares que nunca llegaron.
 
 ## Reproducción
 
@@ -54,9 +63,12 @@ node --test test/match.test.js
 node cli.js score
 node triage.js questions
 node triage.js score
+node triage.js contrast
 node scale.js
 node matrix.js
 ```
+
+El comando `questions` reproduce las señales originales. `score` verifica las cuatro selecciones históricas. `contrast` devuelve los códigos afectados y compara los dos criterios de correo sin exponer los datos de contacto.
 
 Para abrir la interfaz localmente con Python 3, usa `python -m http.server 8040 --bind 127.0.0.1 --directory docs` y visita `http://127.0.0.1:8040/`. Los cambios viven en memoria. Al recargar se borran. **Descargar revisión** guarda únicamente la secuencia de decisiones. Si copias el archivo del lote inicial al directorio de trabajo, puedes reproducirla.
 
@@ -78,10 +90,10 @@ La salida contiene `batch` con candidatos y avisos, y `state` con las decisiones
 
 Bloqueo por canal exacto, por nombre completo normalizado o por una palabra de al menos cuatro caracteres en la misma zona. Propongo un par si coincide correo, teléfono, nombre, o si el nombre es suficientemente parecido dentro de la zona. Para similitud exijo al menos siete caracteres por nombre y como máximo el menor entre dos ediciones y el 15 % de la longitud mayor, redondeado hacia abajo. Si cambian todas las palabras, el primer filtro puede omitir casos que un recorrido exhaustivo sí detectaría.
 
-Reservo “más señales” para un nombre normalizado idéntico de al menos dos palabras con correo igual o con teléfono y zona iguales, sin alertas. Los buzones genéricos, los canales compartidos y las discrepancias requieren especial cuidado. El CLI limita cada lote a 20,000 entradas, la expansión a 250,000 pares y el modo exhaustivo a 500 registros. Estos son límites de protección, no una capacidad garantizada.
+Reservo “más señales” para un nombre normalizado idéntico de al menos dos palabras con correo igual o con teléfono y zona iguales, sin alertas. Los alias genéricos, los canales reutilizados y las discrepancias reciben avisos distintos. El CLI limita cada lote a 20,000 entradas, la expansión a 250,000 pares y el modo exhaustivo a 500 registros. Estos son límites de protección, no una capacidad garantizada.
 
 La bitácora de práctica no autentica al revisor ni valida que un archivo pertenezca a la misma versión de los datos. Usa solo los ejemplos sintéticos. Antes de una migración real necesitaría control de acceso, trazabilidad de origen y versión, reglas de conservación, un plan de reversión y una validación de identidad independiente. Un enlace nunca equivale a consentimiento.
 
 ## English summary
 
-I built a local, reversible review queue for contact migration. Every original record keeps its own identifier and permission status. A three-way link needs three direct approvals. On an independently prepared synthetic set, the broad queue surfaced 28 of 29 true pairs with 14 false suggestions. An exact phone-or-email rule found 26 with eight false suggestions. A simple points rule and a saved AI ranking both surfaced 12 true pairs in their first 12, with nine in common. I would keep the simpler rule and audit the rest of the queue. No customer data, automatic merges or outgoing messages are involved.
+I built a local, reversible review queue for contact migration. Every original record keeps its own identifier and permission status. A three-way link needs three direct approvals. On an independently prepared synthetic set, the broad queue surfaced 28 of 29 true pairs with 14 false suggestions. An exact phone-or-email rule found 26 with eight false suggestions. A simple points rule and a saved AI ranking both surfaced 12 true pairs in their first 12, with nine in common. Withholding the email bonus for observed reuse as well as generic aliases changed one pair and reduced overlap to eight. Both points lists contained nine pairs with conflicting permissions. Prioritization always leaves those permissions separate. No customer data, automatic merges or outgoing messages are involved.

@@ -91,6 +91,11 @@ function compare(a,b,shared,protectCodes){
  return {key:pairId(a.id,b.id),tier,evidence,risks}
 }
 
+// One exact mail or phone block. Missing names do not create a second identity.
+export function reusedChannel(normalizedNames){
+ return normalizedNames.length>3||new Set(normalizedNames.filter(Boolean)).size>1
+}
+
 export function candidates(raw,{exhaustive=false,protectCodes=true}={}){
  if(!Array.isArray(raw)||raw.length>20000)throw new RangeError('Expected up to 20000 contacts')
  const by=new Map(), blocks=new Map()
@@ -107,8 +112,7 @@ export function candidates(raw,{exhaustive=false,protectCodes=true}={}){
  const shared=new Set(),large=[],potential=new Set()
  for(const [key,members] of blocks){
   if(members.length>1&&(key.startsWith('m:')||key.startsWith('p:'))){
-   const names=new Set(members.map(id=>by.get(id).name).filter(Boolean))
-   if(names.size>1||members.length>3)shared.add(key)
+   if(reusedChannel(members.map(id=>by.get(id).name)))shared.add(key)
   }
   if(members.length>80){
    large.push({field:key[0],ids:sorted(members)})
