@@ -3,40 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Revisa posibles duplicados de un directorio ficticio. Compara registros, conserva cada fuente y comprueba tus decisiones antes de preparar una migración.">
-  <title>Revisión de contactos</title>
+  <meta name="description" content="Padrón de contactos. Comparación de registros por nombre, correo, teléfono, zona y permiso de contacto. Historial de asociaciones reversibles.">
+  <meta name="referrer" content="no-referrer"><title>Padrón de contactos</title>
   <link rel="stylesheet" href="review.css">
   <script type="module" src="app.js"></script>
 </head>
-<body>
+<body><button id="skip">Ir al contenido</button>
 <header>
   <div class="wide flex">
-    <a class="brand" href="#revision"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="3" width="19" height="20" rx="5"/><rect x="11" y="10" width="19" height="19" rx="5"/></g></svg>Padrón sin duplicados</a>
+    <a class="brand" href="#revision"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="3" width="19" height="20" rx="5"/><rect x="11" y="10" width="19" height="19" rx="5"/></g></svg>Padrón de contactos</a>
     <nav aria-label="Secciones"><a href="#revision">Revisión</a><a href="#resultados">Resultados</a></nav>
   </div>
 </header>
-<main class="wide">
-  <p id="load">Leyendo ejemplos locales…</p>
-  <noscript>Activa JavaScript para probar la revisión.</noscript>
+<main class="wide" id="work" tabindex="-1">
+  <p id="load">Cargando el padrón…</p>
+  <noscript>Activa JavaScript para comparar las fichas.</noscript>
   <div id="app" hidden>
-    <div class="flex intro">
-      <div>
-        <p class="cap">Migración de contactos &nbsp; / &nbsp; Datos ficticios</p>
-        <h1 id="title">¿Son la misma persona?</h1>
+    <section id="identity" aria-labelledby="title">
+      <div class="question">
+        <h1 id="title">¿Es la misma persona?</h1>
+        <button id="compareContacts" type="button" aria-pressed="false" aria-controls="faces">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <rect x="2" y="4" width="12" height="12" rx="3"/>
+            <rect x="10" y="8" width="12" height="12" rx="3"/>
+          </svg>
+          <span id="compareCopy">Comparar fichas</span>
+        </button>
+        <button type="button" id="openDesk" hidden>Revisar el par</button>
       </div>
-      <label>Conjunto de prueba<select id="set"><option value="sample">Inicial · 44 registros</option><option value="independent">Independiente · 53 registros</option></select></label>
+      <div id="faces" aria-live="polite">
+      <div class="sling strap-a" data-side="0">
+        <div class="woven" aria-hidden="true"></div>
+        <div class="case">
+          <div class="pass-front">
+            <div class="rosette" aria-hidden="true">
+             <svg viewBox="-115 -115 230 230" focusable="false">
+              <g id="ringsa" fill="none" stroke="currentColor" stroke-width=".88"></g>
+             </svg>
+             <b id="initialsa"></b>
+            </div>
+            <p id="contacta" class="printed-name"></p>
+            <p class="code"><span id="origina"></span><span id="recorda"></span></p>
+          </div>
+          <div class="pass-back" aria-hidden="true"><strong id="linea"></strong><dl id="labelsa"></dl></div>
+        </div>
+        <img src="broche.svg" class="clip" alt="" aria-hidden="true" width="140" height="192">
+      </div>
+      <div class="sling strap-b" data-side="1">
+        <div class="woven" aria-hidden="true"></div>
+        <div class="case">
+          <div class="pass-front">
+            <div class="rosette" aria-hidden="true">
+             <svg viewBox="-115 -115 230 230" focusable="false">
+              <g id="ringsb" fill="none" stroke="currentColor" stroke-width=".88"></g>
+             </svg>
+             <b id="initialsb"></b>
+            </div>
+            <p id="contactb" class="printed-name"></p>
+            <p class="code"><span id="originb"></span><span id="recordb"></span></p>
+          </div>
+          <div class="pass-back" aria-hidden="true"><strong id="lineb"></strong><dl id="labelsb"></dl></div>
+        </div>
+        <img src="broche.svg" class="clip" alt="" aria-hidden="true" width="140" height="192">
+      </div>
+      </div>
+    </section>
+    <div class="flex intro" id="deskTitle" tabindex="-1">
+      <h1 id="titleResults" hidden>Resultados del padrón</h1>
+      <h2 id="reviewTitle">Comparar contactos</h2>
+      <label>Directorio<select id="set"><option value="sample">Mostrador · 44 registros</option><option value="independent">Segundo lote · 53 registros</option></select></label>
     </div>
     <div class="stats" id="stats"></div>
     <div id="review">
       <div class="desk">
         <section class="panel menu">
-          <div class="flex"><h2>Pares</h2><small id="n"></small></div>
+          <div class="flex"><h2>Coincidencias</h2><small id="n"></small></div>
           <label>Mostrar<select id="filter"><option value="all">Todos</option><option value="left">Sin revisar</option><option value="strong">Más señales</option><option value="review">Pocos datos</option><option value="hold">Con alertas</option><option value="done">Ya revisados</option></select></label>
           <div id="pairs" role="group" aria-label="Pares de registros"></div>
         </section>
         <section class="panel compare">
-          <div class="flex"><h2>Comparar registros</h2><span id="tag"></span></div>
-          <div id="details"></div>
+          <div class="flex"><h2>¿Es la misma persona?</h2><span id="tag"></span></div>
+          <div id="details"></div><p id="key" class="legend"><span>Coincide</span><span>Difiere</span></p>
           <div id="action">
             <div id="signals"></div>
             <div class="buttons">
@@ -44,7 +91,7 @@
               <button type="button" id="different">Personas distintas</button>
               <button type="button" id="reset">Dejar pendiente</button>
             </div>
-            <button id="show" class="plain" type="button" aria-expanded="false" aria-controls="answer">Ver solución del ejercicio</button>
+            <button id="show" class="plain" type="button" aria-expanded="false" aria-controls="answer">Consultar la clave de referencia</button>
             <p id="answer" hidden></p>
           </div>
           <p id="status" role="status"></p>
@@ -59,36 +106,36 @@
       </div>
       <div class="notes" id="groups"></div>
       <section class="panel tip" id="exercise">
-        <h2>Dos casos que conviene probar</h2>
-        <p>En un grupo de tres hace falta aprobar los tres pares. Hay otro ejemplo donde incluso los datos que coinciden al normalizar pertenecen a personas distintas.</p>
-        <div class="buttons"><button id="groupDemo" type="button">Probar con tres registros</button><button id="ambiguous" type="button">Ver coincidencia total</button></div>
+        <h2>Cuándo hace falta otra fuente</h2>
+        <p>Para vincular tres registros hacen falta tres decisiones coherentes. En P043 y P044 coinciden todos los datos normalizados, pero pertenecen a dos personas.</p>
+        <div class="buttons"><button id="groupDemo" type="button">Revisar el grupo de tres</button><button id="ambiguous" type="button">Comparar P043 y P044</button></div>
       </section>
     </div>
     <div id="results" hidden>
       <div class="panel score">
-        <h2>¿Cuántos duplicados llegarían a revisión?</h2>
-        <p id="summary"></p>
+        <h2>Cobertura de la revisión</h2>
+        <p id="summary"></p><div id="ratios"></div>
         <div id="resultsTable"></div>
         <p id="lost"></p>
-        <p>La precisión divide los aciertos entre los pares propuestos. La cobertura los divide entre todos los pares que pertenecen a la misma persona en la clave de prueba.</p>
+        <p>La precisión usa como base las sugerencias. La cobertura toma como base las coincidencias confirmadas en la clave de referencia.</p>
       </div>
       <div class="duo">
         <section class="panel priority">
-          <p class="cap">Lote independiente</p><h2>Si solo hay tiempo para 12 pares</h2>
+          <p class="cap">Segundo lote · 53 registros</p><h2>Si solo hay tiempo para 12 pares</h2>
           <div id="bars"></div>
           <p>La IA recibió señales sin nombres, teléfonos, correos ni permisos. Coincidió en nueve pares con la regla de puntos, que excluye del bono los alias genéricos. Al excluir también los correos reutilizados, coincidieron en ocho.</p>
           <p>En ambas listas por puntos, nueve de los doce aciertos tenían permisos distintos entre fuentes. Cada permiso sigue ligado a su registro.</p>
         </section>
         <section class="panel">
-          <p class="cap">Prueba de volumen</p><h2>Cuando dos números se parecen</h2>
-          <p>Creé 3,000 contactos de práctica con identificadores numéricos en los nombres. El primer criterio confundió diferencias de dígitos con faltas de ortografía y produjo 36,792 falsos positivos.</p>
-          <p>Al exigir que los códigos coincidan para aplicar similitud, quedaron los 600 pares correctos en ese conjunto artificial. Los dos lotes pequeños muestran errores más difíciles.</p>
-          <p><a href="https://github.com/ErickHdez616/padron-sin-duplicados">Reproducir los ensayos ↗</a></p>
+          <p class="cap">3,000 registros</p><h2>Cuando dos números se parecen</h2>
+          <p>Generé un directorio de 3,000 fichas con identificadores numéricos en los nombres. El primer criterio confundió diferencias de dígitos con faltas de ortografía y produjo 36,792 falsos positivos.</p>
+          <p>Al exigir que los códigos coincidan para aplicar similitud, quedaron los 600 pares correctos en ese directorio. Los dos lotes pequeños muestran errores más difíciles.</p>
+          <p><a href="https://github.com/ErickHdez616/padron-sin-duplicados">Consultar los cálculos</a></p>
         </section>
       </div>
     </div>
   </div>
 </main>
-<footer class="wide flex"><p>Ejercicio local. Conserva las fuentes y sus permisos por separado. Al recargar se pierde la sesión.</p><a href="https://github.com/ErickHdez616/padron-sin-duplicados">Código y pruebas ↗</a></footer>
+<footer class="wide flex"><p>Erick Hernández · Generé las fichas para estudiar duplicados. Las decisiones se conservan hasta recargar.</p><a href="https://github.com/ErickHdez616/padron-sin-duplicados">Código y método</a></footer>
 </body>
 </html>

@@ -26,48 +26,130 @@ const sets={}
 let active
 const current=()=>sets[active]
 
-function person(r){
+function person(r,p){
  const card=el('article','','person')
- const head=el('div','','headCard')
+ const head=el('h3','','headCard')
  head.append(el('b',r.id),el('span',sources[r.source]))
- const dl=el('dl')
- for(const [term,value] of [['Zona',r.zone||'Sin dato'],['Permiso de contacto',answer[r.permission]]]){
-  const group=el('div')
-  group.append(el('dt',term),el('dd',value))
-  dl.append(group)
+ const value=(label,content,state='')=>{
+   const group=el('div','','field '+state)
+   const caption=el('span',label,'fieldName')
+   if(state)caption.append(el('span',state==='match'?' coincide':' difiere','sr'))
+   group.append(caption,el('b',content))
+   return group
  }
- card.append(head,el('h3',r.name||'Sin nombre'),el('p',r.email||'Sin correo'),el('p',r.phone||'Sin teléfono'),dl)
+ const mark=(field,risk)=>p.evidence.includes(field)?'match':p.risks.includes(risk)?'different':''
+ const name=mark('name','names')||(p.evidence.includes('similar')?'different':'')
+ const permission=p.risks.includes('permission')?'different':r.permission==='unknown'?'':'match'
+ card.append(head,
+   value('Nombre',r.name||'Sin nombre',name),
+   value('Correo',r.email||'Sin correo',mark('mail','mails')),
+   value('Teléfono',r.phone||'Sin teléfono',mark('phone','phones')),
+   value('Zona',r.zone||'Sin dato',mark('zone','zones')),
+   value('Permiso de contacto',answer[r.permission],permission))
  return card
 }
 
 function showAnswer(open){
  $('show').setAttribute('aria-expanded',String(open))
- mark('show',open?'Ocultar solución':'Ver solución del ejercicio')
+ mark('show',open?'Ocultar la clave':'Consultar la clave de referencia')
  $('answer').hidden=!open
  if(!open)return
  const {labels,selected}=current()
  const [a,b]=selected.split('|')
  const same=labels[a]===labels[b]
- const note=selected==='P043|P044'?' Este caso es deliberadamente imposible de resolver con los datos visibles. Habría que pedir evidencia adicional.':' La etiqueta solo sirve para evaluar este ejercicio.'
+ const note=selected==='P043|P044'?' Los campos visibles coinciden. Hace falta otra fuente para distinguir a estas dos personas.':' La clave de referencia no cambia tu decisión.'
  mark('answer',(same?'La clave indica una sola persona.':'La clave indica dos personas distintas.')+note)
 }
 
+let displayed=null
+function rosette(side){
+ const group=$('rings'+side)
+ const turns=side==='a'?44:38
+ const petals=side==='a'?6:8
+ const ns='http://www.w3.org/2000/svg'
+ const dots=t=>[Math.sin(t),Math.cos(t)]
+ for(let k=0;k<turns;k++){
+  const f=k/turns
+  const p=document.createElementNS(ns,'path')
+  const points=[]
+  for(let j=0;j<192;j++){
+    const t=j/192*Math.PI*2
+    const delta=Math.sin(t*petals+f*4.7)
+    const radius=55+40*f+(5+10*f)*delta
+    const [x,y]=dots(t)
+    points.push((x*radius).toFixed(2)+' '+(y*radius).toFixed(2))
+  }
+  p.setAttribute('d','M'+points.join('L')+'Z')
+  group.append(p)
+ }
+}
+function flip(back){
+ $('identity').classList.toggle('back',back)
+ $('compareContacts').setAttribute('aria-pressed',String(back))
+ mark('compareCopy',!displayed?'Mostrar todos':back?'Volver a los nombres':'Comparar fichas')
+ $('openDesk').hidden=!back
+ for(const card of $('faces').children){
+  card.querySelector('.pass-front').setAttribute('aria-hidden',String(back))
+  card.querySelector('.pass-back').setAttribute('aria-hidden',String(!back))
+ }
+}
+function drawFaces(pair){
+ if(displayed===pair?.key&&pair)return
+ displayed=pair?.key||null
+ $('faces').hidden=!pair
+ mark('title',pair?'¿Es la misma persona?':'Sin pares en la lista')
+ if(pair){
+  const {records}=current()
+  pair.key.split('|').forEach((id,index)=>{
+   const r=records.get(id)
+   const side=index?'b':'a'
+   const person=r.name||'Sin nombre'
+   const initials=r.name.trim().split(/\s+/).slice(0,2).map(s=>s.charAt(0)).join('').toLocaleUpperCase('es-MX')||'?'
+   mark('initials'+side,initials)
+   mark('contact'+side,person)
+   mark('line'+side,person)
+   mark('origin'+side,sources[r.source])
+   mark('record'+side,r.id)
+   const fields=[['Correo',r.email||'Sin dato','mails'],['Teléfono',r.phone||'Sin dato','phones'],
+    ['Zona',r.zone||'Sin dato','zones'],['Permiso',answer[r.permission],'permission']]
+   const dl=$('labels'+side)
+   dl.replaceChildren()
+   for(const [label,value,risk] of fields){
+    const term=el('dt',label)
+    const item=el('dd',value)
+    if(pair.risks.includes(risk)){
+      item.classList.add('differs')
+      term.append(el('span',' · difiere'))
+    }
+    dl.append(term,item)
+   }
+  })
+ }
+ flip(false)
+}
+function compareDesk(){
+ $('deskTitle').focus({preventScroll:true})
+ $('deskTitle').scrollIntoView({block:'start'})
+}
+
 function pairView(p){
+ drawFaces(p)
  $('details').replaceChildren()
  $('action').hidden=!p
  showAnswer(false)
  $('tag').hidden=!p
+ $('key').hidden=!p
  if(!p){
-  $('details').append(el('p','No hay pares con este filtro.'))
+  $('details').append(el('p','No hay pares con este filtro. Selecciona «Todos» para volver a la lista.'))
   return
  }
  const {records,decisions}=current()
  const left=decisions[p.key]
  $('tag').dataset.kind=p.tier
  mark('tag',names[p.tier])
- $('details').append(...p.key.split('|').map(id=>person(records.get(id))))
- $('signals').replaceChildren(el('p','Señales en común · '+p.evidence.map(k=>signals[k]).join(', ')))
- if(p.risks.length)$('signals').append(el('p','Revisar antes de asociar · '+p.risks.map(k=>warnings[k]).join(', '),'caution'))
+ $('details').append(...p.key.split('|').map(id=>person(records.get(id),p)))
+ $('signals').replaceChildren(el('p','Señales de coincidencia · '+p.evidence.map(k=>signals[k]).join(', ')))
+ if(p.risks.length)$('signals').append(el('p','Diferencias y alertas · '+p.risks.map(k=>warnings[k]).join(', '),'caution'))
  else $('signals').append(el('p','Incluso las coincidencias exactas pueden pertenecer a personas distintas.'))
  $('signals').append(el('p','Decisión actual · '+(actions[left]||'Pendiente')))
  $('reset').disabled=!left
@@ -129,7 +211,7 @@ function groupView(){
   out.append(el('p','Grupo detenido · '+g.ids.join(', ')+'. '+msg+
     (absent?' Un par quedó fuera de la lista. Investiga fuera de la herramienta o revisa la última decisión.':'')))
  }
- for(const g of d.groups)out.append(el('p','Asociación provisional · '+g.ids.join(' + ')+'. Conservo cada registro y sus permisos por separado.'))
+ for(const g of d.groups)out.append(el('p','Registros asociados · '+g.ids.join(' + ')+'. Cada permiso se conserva en su registro de origen.'))
  const q=(n,s,p)=>n+' '+(n===1?s:p)
  mark('history',q(d.log.length,'movimiento','movimientos')+' · '+q(d.pending.length,'grupo detenido','grupos detenidos')+' · '+q(d.groups.length,'asociado','asociados'))
  $('undo').disabled=d.log.length===0
@@ -139,8 +221,24 @@ function groupView(){
 
 function table(){
  const {batch,metrics:m,labels}=current()
+ const whole=m.allCandidates
+ const ratios=$('ratios')
+ ratios.replaceChildren()
+ for(const [title,num,den] of [['Precisión',whole.correct,whole.proposed],['Cobertura',whole.correct,m.actual]]){
+   const part=el('section','','ratio')
+   const label=el('h3',title)
+   const count=el('strong',num+' de '+den)
+   const rate=el('span',share(den?num/den:null))
+   const heading=el('div','','flex')
+   heading.append(count,rate)
+   const gauge=el('div','','gauge')
+   gauge.setAttribute('aria-hidden','true')
+   for(let i=0;i<den;i++)gauge.append(el('i','',i<num?'hit':'miss'))
+   part.append(label,heading,gauge)
+   ratios.append(part)
+ }
  mark('summary','De '+fmt(batch.all)+' pares posibles, el filtro inicial eligió '+batch.compared+
-   ' para comparar. La clave contiene '+m.actual+' pares de la misma persona. Cada fila ensaya un criterio diferente sobre el mismo lote.')
+   ' para comparar. La clave contiene '+m.actual+' pares de la misma persona.')
  const root=$('resultsTable')
  root.replaceChildren()
  const headers=['Criterio','Propuestos','Aciertos','Falsos','Precisión','Cobertura']
@@ -190,7 +288,10 @@ function paint(message=''){
   if((a.hash==='#resultados')===result)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  })
- mark('title',result?'¿Qué se quedó fuera?':'¿Son la misma persona?')
+ $('identity').hidden=result
+ $('titleResults').hidden=!result
+ $('reviewTitle').hidden=result
+ document.title='Padrón de contactos · '+(result?'Resultados':'Revisión')
  const stats=$('stats')
  stats.replaceChildren()
  for(const [label,value] of [['Registros',d.rows.length],['Pares sugeridos',d.batch.pairs.length],
@@ -231,7 +332,21 @@ async function start(){
   sets[key]={rows,labels,batch,records:new Map(rows.map(r=>[r.id,r])),metrics:score(rows,labels,batch),
     log:[],reversed:false,selected:key==='sample'?'P004|P005':'X001|X020'}
  }))
+ rosette('a')
+ rosette('b')
+ $('compareContacts').onclick=()=>{
+   if(!displayed){$('filter').value='all';paint();return}
+   flip(!$('identity').classList.contains('back'))
+ }
+ $('openDesk').onclick=compareDesk
+ document.querySelector('nav a[href="#revision"]').onclick=e=>{
+   if(!$('review').hidden){
+     e.preventDefault()
+     compareDesk()
+   }
+ }
  $('set').onchange=()=>activate($('set').value)
+ $('skip').onclick=()=>{if($('identity').hidden)$('work').focus();else compareDesk()}
  $('filter').onchange=()=>paint()
  for(const action of ['same','different','reset'])$(action).onclick=()=>{
   const d=current()
@@ -259,7 +374,7 @@ async function start(){
   const file=new Blob([JSON.stringify(current().log,null,2)+'\n'],{type:'application/json'})
   const anchor=el('a')
   anchor.href=URL.createObjectURL(file)
-  anchor.download='revision-'+active+'.json'
+  anchor.download='revision-'+(active==='sample'?'mostrador':'segundo-lote')+'.json'
   anchor.click()
   setTimeout(()=>URL.revokeObjectURL(anchor.href),1500)
   mark('status','Archivo preparado. Incluye las decisiones por identificador, sin datos de contacto.')
@@ -283,5 +398,5 @@ async function start(){
 start().catch(()=>{
  $('load').hidden=false
  $('app').hidden=true
- mark('load','No pude leer los ejemplos. Abre el sitio desde un servidor web e inténtalo de nuevo.')
+ mark('load','No se pudo cargar el padrón. Vuelve a cargar la página y revisa la conexión.')
 })

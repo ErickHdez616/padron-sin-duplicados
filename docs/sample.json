@@ -3,7 +3,7 @@
     "id": "P001",
     "source": "shop",
     "name": "Lía Mora",
-    "email": "lia@prueba.invalid",
+    "email": "lia@noria.invalid",
     "phone": "00-0000-0001",
     "zone": "A",
     "permission": "yes"
@@ -12,7 +12,7 @@
     "id": "P002",
     "source": "form",
     "name": "Mora, Lia",
-    "email": "lia@PRUEBA.invalid",
+    "email": "lia@NORIA.invalid",
     "phone": "+52 00 0000 0001",
     "zone": "A",
     "permission": "yes"
@@ -21,7 +21,7 @@
     "id": "P003",
     "source": "event",
     "name": "Lía Mora",
-    "email": "lia@prueba.invalid",
+    "email": "lia@noria.invalid",
     "phone": "00-0000-0001",
     "zone": "A",
     "permission": "yes"
@@ -30,7 +30,7 @@
     "id": "P004",
     "source": "shop",
     "name": "Saúl Cerezo",
-    "email": "saul@PRUEBA.invalid",
+    "email": "saul@NORIA.invalid",
     "phone": "+52 00 0000 0002",
     "zone": "B",
     "permission": "yes"
@@ -39,7 +39,7 @@
     "id": "P005",
     "source": "form",
     "name": "Saul Cerezo",
-    "email": "saul@prueba.invalid",
+    "email": "saul@noria.invalid",
     "phone": "00-0000-0003",
     "zone": "B",
     "permission": "no"
@@ -48,7 +48,7 @@
     "id": "P006",
     "source": "event",
     "name": "Inés Duna",
-    "email": "ventas@PRUEBA.invalid",
+    "email": "ventas@NORIA.invalid",
     "phone": "+52 00 0000 0005",
     "zone": "A",
     "permission": "unknown"
@@ -57,7 +57,7 @@
     "id": "P007",
     "source": "shop",
     "name": "Matías Duna",
-    "email": "ventas@prueba.invalid",
+    "email": "ventas@noria.invalid",
     "phone": "00-0000-0005",
     "zone": "A",
     "permission": "unknown"
@@ -84,7 +84,7 @@
     "id": "P010",
     "source": "shop",
     "name": "Ariadna Alba",
-    "email": "ariadna@PRUEBA.invalid",
+    "email": "ariadna@NORIA.invalid",
     "phone": "",
     "zone": "D",
     "permission": "unknown"
@@ -93,7 +93,7 @@
     "id": "P011",
     "source": "form",
     "name": "Ariadna Alva",
-    "email": "ariadna@prueba.invalid",
+    "email": "ariadna@noria.invalid",
     "phone": "",
     "zone": "D",
     "permission": "unknown"
@@ -102,7 +102,7 @@
     "id": "P012",
     "source": "event",
     "name": "Mar Vega",
-    "email": "mar@PRUEBA.invalid",
+    "email": "mar@NORIA.invalid",
     "phone": "",
     "zone": "A",
     "permission": "yes"
@@ -111,7 +111,7 @@
     "id": "P013",
     "source": "shop",
     "name": "Mar Vega",
-    "email": "vega@prueba.invalid",
+    "email": "vega@noria.invalid",
     "phone": "",
     "zone": "B",
     "permission": "yes"
@@ -120,7 +120,7 @@
     "id": "P014",
     "source": "form",
     "name": "Félix Soto",
-    "email": "fsoto@PRUEBA.invalid",
+    "email": "fsoto@NORIA.invalid",
     "phone": "+52 00 0000 0008",
     "zone": "B",
     "permission": "unknown"
@@ -129,7 +129,7 @@
     "id": "P015",
     "source": "event",
     "name": "Felix Sotto",
-    "email": "fsoto+registro@prueba.invalid",
+    "email": "fsoto+registro@noria.invalid",
     "phone": "00-0000-0009",
     "zone": "B",
     "permission": "unknown"
@@ -138,7 +138,7 @@
     "id": "P016",
     "source": "shop",
     "name": "Isabel Peña",
-    "email": "isape@PRUEBA.invalid",
+    "email": "isape@NORIA.invalid",
     "phone": "",
     "zone": "D",
     "permission": "yes"
@@ -147,7 +147,7 @@
     "id": "P017",
     "source": "form",
     "name": "Isabel Pena",
-    "email": "isa@prueba.invalid",
+    "email": "isa@noria.invalid",
     "phone": "",
     "zone": "C",
     "permission": "yes"
@@ -156,7 +156,7 @@
     "id": "P018",
     "source": "event",
     "name": "María Sol",
-    "email": "maria.sol@PRUEBA.invalid",
+    "email": "maria.sol@NORIA.invalid",
     "phone": "+52 00 0000 0011",
     "zone": "D",
     "permission": "unknown"
@@ -165,7 +165,7 @@
     "id": "P019",
     "source": "shop",
     "name": "M. Sol",
-    "email": "msol@prueba.invalid",
+    "email": "msol@noria.invalid",
     "phone": "00-0000-0012",
     "zone": "D",
     "permission": "unknown"
@@ -174,7 +174,7 @@
     "id": "P020",
     "source": "form",
     "name": "Bruno Solano",
-    "email": "bruno@PRUEBA.invalid",
+    "email": "bruno@NORIA.invalid",
     "phone": "+52 00 0000 0013",
     "zone": "A",
     "permission": "no"
@@ -183,7 +183,7 @@
     "id": "P021",
     "source": "event",
     "name": "Nerea Bosque",
-    "email": "nerea@prueba.invalid",
+    "email": "nerea@noria.invalid",
     "phone": "00-0000-0013",
     "zone": "B",
     "permission": "no"
@@ -192,7 +192,7 @@
     "id": "P022",
     "source": "shop",
     "name": "Cris Vega",
-    "email": "Cv@PRUEBA.invalid",
+    "email": "Cv@NORIA.invalid",
     "phone": "+52 00 0000 0014",
     "zone": "B",
     "permission": "yes"
@@ -201,7 +201,7 @@
     "id": "P023",
     "source": "form",
     "name": "Cris Vega",
-    "email": "cv@prueba.invalid",
+    "email": "cv@noria.invalid",
     "phone": "00-0000-0014",
     "zone": "B",
     "permission": "yes"
@@ -210,7 +210,7 @@
     "id": "P024",
     "source": "event",
     "name": "Elías Lago",
-    "email": "elias@PRUEBA.invalid",
+    "email": "elias@NORIA.invalid",
     "phone": "",
     "zone": "B",
     "permission": "yes"
@@ -219,7 +219,7 @@
     "id": "P025",
     "source": "shop",
     "name": "Lago Elías",
-    "email": "elias@prueba.invalid",
+    "email": "elias@noria.invalid",
     "phone": "",
     "zone": "B",
     "permission": "yes"
@@ -228,7 +228,7 @@
     "id": "P026",
     "source": "form",
     "name": "Gema Aurora",
-    "email": "gema@PRUEBA.invalid",
+    "email": "gema@NORIA.invalid",
     "phone": "+52 00 0000 0017",
     "zone": "B",
     "permission": "unknown"
@@ -237,7 +237,7 @@
     "id": "P027",
     "source": "event",
     "name": "Gema Aurora",
-    "email": "gema@prueba.invalid",
+    "email": "gema@noria.invalid",
     "phone": "00-0000-0018",
     "zone": "B",
     "permission": "unknown"
@@ -246,7 +246,7 @@
     "id": "P028",
     "source": "shop",
     "name": "Leo Aurora",
-    "email": "leo@PRUEBA.invalid",
+    "email": "leo@NORIA.invalid",
     "phone": "+52 00 0000 0018",
     "zone": "B",
     "permission": "no"
@@ -255,7 +255,7 @@
     "id": "P029",
     "source": "form",
     "name": "Alma Río",
-    "email": "alma@prueba.invalid",
+    "email": "alma@noria.invalid",
     "phone": "00-0000-0019",
     "zone": "A",
     "permission": "unknown"
@@ -264,7 +264,7 @@
     "id": "P030",
     "source": "event",
     "name": "Rubén Cal",
-    "email": "ruben@PRUEBA.invalid",
+    "email": "ruben@NORIA.invalid",
     "phone": "+52 00 0000 0020",
     "zone": "B",
     "permission": "yes"
@@ -273,7 +273,7 @@
     "id": "P031",
     "source": "shop",
     "name": "Lucía Faro",
-    "email": "lucia@prueba.invalid",
+    "email": "lucia@noria.invalid",
     "phone": "",
     "zone": "",
     "permission": "no"
@@ -300,7 +300,7 @@
     "id": "P034",
     "source": "shop",
     "name": "Pedro Cauce",
-    "email": "cauce@PRUEBA.invalid",
+    "email": "cauce@NORIA.invalid",
     "phone": "",
     "zone": "D",
     "permission": "no"
@@ -309,7 +309,7 @@
     "id": "P035",
     "source": "form",
     "name": "Paula Abril",
-    "email": "paula@prueba.invalid",
+    "email": "paula@noria.invalid",
     "phone": "00-0000-0030",
     "zone": "D",
     "permission": "yes"
@@ -318,7 +318,7 @@
     "id": "P036",
     "source": "event",
     "name": "Paula Abril",
-    "email": "paula@PRUEBA.invalid",
+    "email": "paula@NORIA.invalid",
     "phone": "+52 00 0000 0030",
     "zone": "D",
     "permission": "yes"
@@ -345,7 +345,7 @@
     "id": "P039",
     "source": "event",
     "name": "León Palma",
-    "email": "info@prueba.invalid",
+    "email": "info@noria.invalid",
     "phone": "00-0000-0042",
     "zone": "B",
     "permission": "yes"
@@ -354,7 +354,7 @@
     "id": "P040",
     "source": "shop",
     "name": "Luisa Cumbre",
-    "email": "info@PRUEBA.invalid",
+    "email": "info@NORIA.invalid",
     "phone": "+52 00 0000 0088",
     "zone": "C",
     "permission": "unknown"
@@ -363,7 +363,7 @@
     "id": "P041",
     "source": "form",
     "name": "Gala Olivo",
-    "email": "gala@prueba.invalid",
+    "email": "gala@noria.invalid",
     "phone": "00-0000-0100",
     "zone": "C",
     "permission": "yes"
@@ -372,7 +372,7 @@
     "id": "P042",
     "source": "event",
     "name": "Gala Olivo",
-    "email": "gala@PRUEBA.invalid",
+    "email": "gala@NORIA.invalid",
     "phone": "+52 00 0000 0100",
     "zone": "C",
     "permission": "yes"
@@ -381,7 +381,7 @@
     "id": "P043",
     "source": "shop",
     "name": "Irene Aldea",
-    "email": "irene@prueba.invalid",
+    "email": "irene@noria.invalid",
     "phone": "00-0000-0029",
     "zone": "D",
     "permission": "no"
@@ -390,7 +390,7 @@
     "id": "P044",
     "source": "form",
     "name": "Irene Aldea",
-    "email": "irene@PRUEBA.invalid",
+    "email": "irene@NORIA.invalid",
     "phone": "+52 00 0000 0029",
     "zone": "D",
     "permission": "no"
